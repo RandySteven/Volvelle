@@ -1,0 +1,21 @@
+.config/
+.vscode/
+
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.log
+
+# MonoGame generated/intermediate assets
+Content/bin/
+Content/obj/
+
+# User-specific IDE files
+*.user
+*.suo
+*.userprefs
+.DS_Store
