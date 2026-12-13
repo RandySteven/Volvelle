@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Gum;
 using MonoGameLibrary.Audio;
+using MonoGameLibrary.Graphics;
 using MonoGameLibrary.Input;
 using MonoGameLibrary.Scenes;
 
@@ -65,6 +66,10 @@ public class Core : Game
     /// </summary>
     public static GumService GumUI => GumService.Default;
 
+    private static Action<GameTime> s_drawAfterUi;
+
+    private Sprite _mockMcSprite;
+
     /// <summary>
     /// Creates a new Core instance.
     /// </summary>
@@ -84,14 +89,15 @@ public class Core : Game
         s_instance = this;
 
         // Create a new graphics device manager.
-        Graphics = new GraphicsDeviceManager(this);
-
-        // Set the graphics defaults
-        Graphics.GraphicsProfile = GraphicsProfile.HiDef;
-        Graphics.PreferredBackBufferWidth = width;
-        Graphics.PreferredBackBufferHeight = height;
-        Graphics.IsFullScreen = fullScreen;
-        Graphics.SynchronizeWithVerticalRetrace = true;
+        Graphics = new GraphicsDeviceManager(this)
+        {
+            // Set the graphics defaults
+            GraphicsProfile = GraphicsProfile.HiDef,
+            PreferredBackBufferWidth = width,
+            PreferredBackBufferHeight = height,
+            IsFullScreen = fullScreen,
+            SynchronizeWithVerticalRetrace = true
+        };
 
         // Apply the graphic presentation changes.
         Graphics.ApplyChanges();
@@ -153,6 +159,13 @@ public class Core : Game
         base.UnloadContent();
     }
 
+    protected override void LoadContent()
+    {
+        TextureAtlas mockMcAtlas = TextureAtlas.FromFile(Content, "images/mock_mc-definition.xml");
+        _mockMcSprite = mockMcAtlas.CreateSprite("idle_south");
+        _mockMcSprite.Scale = new Vector2(2f, 2f);
+    }
+
     protected override void Update(GameTime gameTime)
     {
         // Update the input manager.
@@ -194,7 +207,14 @@ public class Core : Game
 
         GumUI.Draw();
 
+        s_drawAfterUi?.Invoke(gameTime);
+
         base.Draw(gameTime);
+    }
+
+    public static void SetDrawAfterUi(Action<GameTime> draw)
+    {
+        s_drawAfterUi = draw;
     }
 
     public static void ChangeScene(Scene next)

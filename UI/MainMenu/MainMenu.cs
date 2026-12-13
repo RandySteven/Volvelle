@@ -152,26 +152,30 @@ public sealed class MainMenuUi
 
     private static TextRuntime CreateLabel(string text, int fontSize)
     {
-        var label = new TextRuntime();
-        label.Text = text;
-        label.Font = "Arial";
-        label.FontSize = fontSize;
-        label.Red = 255;
-        label.Green = 255;
-        label.Blue = 255;
-        label.Width = 0;
-        label.WidthUnits = DimensionUnitType.RelativeToChildren;
-        label.Height = 0;
-        label.HeightUnits = DimensionUnitType.RelativeToChildren;
-        label.HorizontalAlignment = HorizontalAlignment.Center;
-        label.VerticalAlignment = VerticalAlignment.Center;
+        var label = new TextRuntime
+        {
+            Text = text,
+            Font = "Arial",
+            FontSize = fontSize,
+            Red = 255,
+            Green = 255,
+            Blue = 255,
+            Width = 0,
+            WidthUnits = DimensionUnitType.RelativeToChildren,
+            Height = 0,
+            HeightUnits = DimensionUnitType.RelativeToChildren,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
+        };
         return label;
     }
 
     private static Button CreateMenuButton(string text, float y)
     {
-        var button = new Button();
-        button.Text = text;
+        var button = new Button
+        {
+            Text = text
+        };
         button.Anchor(Anchor.Center);
         button.Width = 220;
         button.Height = 32;

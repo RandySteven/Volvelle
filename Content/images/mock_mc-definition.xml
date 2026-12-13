@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas>
+    <Texture>images/mock_mc</Texture>
+    <Regions>
+        <!-- ================================================================= -->
+        <!-- ROW 0: IDLE (8 DIRECTIONS)                                        -->
+        <!-- ================================================================= -->
+        <Region name="idle_south" x="0" y="0" width="108" height="128" />
+        <Region name="idle_south_east" x="108" y="0" width="108" height="128" />
+        <Region name="idle_east" x="216" y="0" width="108" height="128" />
+        <Region name="idle_north_east" x="324" y="0" width="108" height="128" />
+        <Region name="idle_north" x="432" y="0" width="108" height="128" />
+        <Region name="idle_north_west" x="540" y="0" width="108" height="128" />
+        <Region name="idle_west" x="648" y="0" width="108" height="128" />
+        <Region name="idle_south_west" x="756" y="0" width="108" height="128" />
+
+        <!-- ================================================================= -->
+        <!-- ROW 1: RUN SOUTH (FRONT)                                          -->
+        <!-- ================================================================= -->
+        <Region name="run_south_0" x="0" y="128" width="108" height="128" />
+        <Region name="run_south_1" x="108" y="128" width="108" height="128" />
+        <Region name="run_south_2" x="216" y="128" width="108" height="128" />
+        <Region name="run_south_3" x="324" y="128" width="108" height="128" />
+        <Region name="run_south_4" x="432" y="128" width="108" height="128" />
+        <Region name="run_south_5" x="540" y="128" width="108" height="128" />
+        <Region name="run_south_6" x="648" y="128" width="108" height="128" />
+        <Region name="run_south_7" x="756" y="128" width="108" height="128" />
+
+        <!-- ================================================================= -->
+        <!-- ROW 2: RUN SOUTH-EAST                                             -->
+        <!-- ================================================================= -->
+        <Region name="run_south_east_0" x="0" y="256" width="108" height="128" />
+        <Region name="run_south_east_1" x="108" y="256" width="108" height="128" />
+        <Region name="run_south_east_2" x="216" y="256" width="108" height="128" />
+        <Region name="run_south_east_3" x="324" y="256" width="108" height="128" />
+        <Region name="run_south_east_4" x="432" y="256" width="108" height="128" />
+        <Region name="run_south_east_5" x="540" y="256" width="108" height="128" />
+        <Region name="run_south_east_6" x="648" y="256" width="108" height="128" />
+        <Region name="run_south_east_7" x="756" y="256" width="108" height="128" />
+
+        <!-- ================================================================= -->
+        <!-- ROW 3: RUN EAST                                                   -->
+        <!-- ================================================================= -->
+        <Region name="run_east_0" x="0" y="384" width="108" height="128" />
+        <Region name="run_east_1" x="108" y="384" width="108" height="128" />
+        <Region name="run_east_2" x="216" y="384" width="108" height="128" />
+        <Region name="run_east_3" x="324" y="384" width="108" height="128" />
+        <Region name="run_east_4" x="432" y="384" width="108" height="128" />
+        <Region name="run_east_5" x="540" y="384" width="108" height="128" />
+        <Region name="run_east_6" x="648" y="384" width="108" height="128" />
+        <Region name="run_east_7" x="756" y="384" width="108" height="128" />
+
+        <!-- ================================================================= -->
+        <!-- ROW 4: RUN NORTH-EAST                                             -->
+        <!-- ================================================================= -->
+        <Region name="run_north_east_0" x="0" y="512" width="108" height="128" />
+        <Region name="run_north_east_1" x="108" y="512" width="108" height="128" />
+        <Region name="run_north_east_2" x="216" y="512" width="108" height="128" />
+        <Region name="run_north_east_3" x="324" y="512" width="108" height="128" />
+        <Region name="run_north_east_4" x="432" y="512" width="108" height="128" />
+        <Region name="run_north_east_5" x="540" y="512" width="108" height="128" />
+        <Region name="run_north_east_6" x="648" y="512" width="108" height="128" />
+        <Region name="run_north_east_7" x="756" y="512" width="108" height="128" />
+
+        <!-- ================================================================= -->
+        <!-- ROW 5: RUN NORTH                                                  -->
+        <!-- ================================================================= -->
+        <Region name="run_north_0" x="0" y="640" width="108" height="128" />
+        <Region name="run_north_1" x="108" y="640" width="108" height="128" />
+        <Region name="run_north_2" x="216" y="640" width="108" height="128" />
+        <Region name="run_north_3" x="324" y="640" width="108" height="128" />
+        <Region name="run_north_4" x="432" y="640" width="108" height="128" />
+        <Region name="run_north_5" x="540" y="640" width="108" height="128" />
+        <Region name="run_north_6" x="648" y="640" width="108" height="128" />
+        <Region name="run_north_7" x="756" y="640" width="108" height="128" />
+
+        <!-- ================================================================= -->
+        <!-- ROW 6: RUN NORTH-WEST                                             -->
+        <!-- ================================================================= -->
+        <Region name="run_north_west_0" x="0" y="768" width="108" height="128" />
+        <Region name="run_north_west_1" x="108" y="768" width="108" height="128" />
+        <Region name="run_north_west_2" x="216" y="768" width="108" height="128" />
+        <Region name="run_north_west_3" x="324" y="768" width="108" height="128" />
+        <Region name="run_north_west_4" x="432" y="768" width="108" height="128" />
+        <Region name="run_north_west_5" x="540" y="768" width="108" height="128" />
+        <Region name="run_north_west_6" x="648" y="768" width="108" height="128" />
+        <Region name="run_north_west_7" x="756" y="768" width="108" height="128" />
+
+        <!-- ================================================================= -->
+        <!-- ROW 7: RUN WEST                                                   -->
+        <!-- ================================================================= -->
+        <Region name="run_west_0" x="0" y="896" width="108" height="128" />
+        <Region name="run_west_1" x="108" y="896" width="108" height="128" />
+        <Region name="run_west_2" x="216" y="896" width="108" height="128" />
+        <Region name="run_west_3" x="324" y="896" width="108" height="128" />
+        <Region name="run_west_4" x="432" y="896" width="108" height="128" />
+        <Region name="run_west_5" x="540" y="896" width="108" height="128" />
+        <Region name="run_west_6" x="648" y="896" width="108" height="128" />
+        <Region name="run_west_7" x="756" y="896" width="108" height="128" />
+
+        <!-- ================================================================= -->
+        <!-- ROW 8: RUN SOUTH-WEST                                             -->
+        <!-- ================================================================= -->
+        <Region name="run_south_west_0" x="0" y="1024" width="108" height="128" />
+        <Region name="run_south_west_1" x="108" y="1024" width="108" height="128" />
+        <Region name="run_south_west_2" x="216" y="1024" width="108" height="128" />
+        <Region name="run_south_west_3" x="324" y="1024" width="108" height="128" />
+        <Region name="run_south_west_4" x="432" y="1024" width="108" height="128" />
+        <Region name="run_south_west_5" x="540" y="1024" width="108" height="128" />
+        <Region name="run_south_west_6" x="648" y="1024" width="108" height="128" />
+        <Region name="run_south_west_7" x="756" y="1024" width="108" height="128" />
+    </Regions>
+
+    <Animations>
+        <!-- ================================================================= -->
+        <!-- IDLE ANIMATIONS (Single frames, 200ms delay)                      -->
+        <!-- ================================================================= -->
+        <Animation name="idle-south" delay="200">
+            <Frame region="idle_south" />
+        </Animation>
+        <Animation name="idle-south-east" delay="200">
+            <Frame region="idle_south_east" />
+        </Animation>
+        <Animation name="idle-east" delay="200">
+            <Frame region="idle_east" />
+        </Animation>
+        <Animation name="idle-north-east" delay="200">
+            <Frame region="idle_north_east" />
+        </Animation>
+        <Animation name="idle-north" delay="200">
+            <Frame region="idle_north" />
+        </Animation>
+        <Animation name="idle-north-west" delay="200">
+            <Frame region="idle_north_west" />
+        </Animation>
+        <Animation name="idle-west" delay="200">
+            <Frame region="idle_west" />
+        </Animation>
+        <Animation name="idle-south-west" delay="200">
+            <Frame region="idle_south_west" />
+        </Animation>
+
+        <!-- ================================================================= -->
+        <!-- RUN ANIMATIONS (8 frames each, 100ms delay for fluid movement)    -->
+        <!-- ================================================================= -->
+        <Animation name="run-south" delay="100">
+            <Frame region="run_south_0" />
+            <Frame region="run_south_1" />
+            <Frame region="run_south_2" />
+            <Frame region="run_south_3" />
+            <Frame region="run_south_4" />
+            <Frame region="run_south_5" />
+            <Frame region="run_south_6" />
+            <Frame region="run_south_7" />
+        </Animation>
+
+        <Animation name="run-south-east" delay="100">
+            <Frame region="run_south_east_0" />
+            <Frame region="run_south_east_1" />
+            <Frame region="run_south_east_2" />
+            <Frame region="run_south_east_3" />
+            <Frame region="run_south_east_4" />
+            <Frame region="run_south_east_5" />
+            <Frame region="run_south_east_6" />
+            <Frame region="run_south_east_7" />
+        </Animation>
+
+        <Animation name="run-east" delay="100">
+            <Frame region="run_east_0" />
+            <Frame region="run_east_1" />
+            <Frame region="run_east_2" />
+            <Frame region="run_east_3" />
+            <Frame region="run_east_4" />
+            <Frame region="run_east_5" />
+            <Frame region="run_east_6" />
+            <Frame region="run_east_7" />
+        </Animation>
+
+        <Animation name="run-north-east" delay="100">
+            <Frame region="run_north_east_0" />
+            <Frame region="run_north_east_1" />
+            <Frame region="run_north_east_2" />
+            <Frame region="run_north_east_3" />
+            <Frame region="run_north_east_4" />
+            <Frame region="run_north_east_5" />
+            <Frame region="run_north_east_6" />
+            <Frame region="run_north_east_7" />
+        </Animation>
+
+        <Animation name="run-north" delay="100">
+            <Frame region="run_north_0" />
+            <Frame region="run_north_1" />
+            <Frame region="run_north_2" />
+            <Frame region="run_north_3" />
+            <Frame region="run_north_4" />
+            <Frame region="run_north_5" />
+            <Frame region="run_north_6" />
+            <Frame region="run_north_7" />
+        </Animation>
+
+        <Animation name="run-north-west" delay="100">
+            <Frame region="run_north_west_0" />
+            <Frame region="run_north_west_1" />
+            <Frame region="run_north_west_2" />
+            <Frame region="run_north_west_3" />
+            <Frame region="run_north_west_4" />
+            <Frame region="run_north_west_5" />
+            <Frame region="run_north_west_6" />
+            <Frame region="run_north_west_7" />
+        </Animation>
+
+        <Animation name="run-west" delay="100">
+            <Frame region="run_west_0" />
+            <Frame region="run_west_1" />
+            <Frame region="run_west_2" />
+            <Frame region="run_west_3" />
+            <Frame region="run_west_4" />
+            <Frame region="run_west_5" />
+            <Frame region="run_west_6" />
+            <Frame region="run_west_7" />
+        </Animation>
+
+        <Animation name="run-south-west" delay="100">
+            <Frame region="run_south_west_0" />
+            <Frame region="run_south_west_1" />
+            <Frame region="run_south_west_2" />
+            <Frame region="run_south_west_3" />
+            <Frame region="run_south_west_4" />
+            <Frame region="run_south_west_5" />
+            <Frame region="run_south_west_6" />
+            <Frame region="run_south_west_7" />
+        </Animation>
+    </Animations>
+</TextureAtlas>

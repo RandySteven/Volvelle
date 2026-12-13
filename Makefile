@@ -3,3 +3,6 @@ refresh:
 
 run:
 	dotnet run
+
+editor:
+	dotnet mgcb-editor

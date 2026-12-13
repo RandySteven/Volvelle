@@ -54,7 +54,7 @@ public class MainMenu : Scene
 
     private static void HandleNewGame()
     {
-        Core.ChangeScene(new OpenWorld());
+        Core.ChangeScene(new InputName());
     }
 
     private static void HandleLoadGame()
