@@ -143,15 +143,12 @@
         <!-- ================================================================= -->
         <!-- RUN ANIMATIONS (8 frames each, 100ms delay for fluid movement)    -->
         <!-- ================================================================= -->
-        <Animation name="run-south" delay="100">
-            <Frame region="run_south_0" />
+        <!-- Row is mostly one standing pose, and frame 4 faces north. Use the two stride poses. -->
+        <Animation name="run-south" delay="110">
             <Frame region="run_south_1" />
-            <Frame region="run_south_2" />
-            <Frame region="run_south_3" />
-            <Frame region="run_south_4" />
-            <Frame region="run_south_5" />
-            <Frame region="run_south_6" />
+            <Frame region="run_south_0" />
             <Frame region="run_south_7" />
+            <Frame region="run_south_0" />
         </Animation>
 
         <Animation name="run-south-east" delay="100">

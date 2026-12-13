@@ -4,38 +4,32 @@ using MongoDB.Driver;
 
 public class PlayerRepositoryImpl : PlayerRepository
 {
-    private MongoHandler mongoHandler;
-    private IMongoCollection<BsonDocument>  collection;
 
     public PlayerRepositoryImpl()
     {
-        mongoHandler = MongoHandler.Instance;
-        collection = mongoHandler.GetCollection("player");
     }
 
-    public Player Create(Player createRequest)
-    {
-        var playerDoc = new BsonDocument{};
-        collection.InsertOne(playerDoc, null);
-        return createRequest;
-    }
-
-    public Player Find(string id)
+    public void Create(Player entity)
     {
         throw new System.NotImplementedException();
     }
 
-    public List<Player> FindAll()
+    public void Delete(Player entity)
     {
         throw new System.NotImplementedException();
     }
 
-    public Player Kill(string id)
+    public Player Get(int id)
     {
         throw new System.NotImplementedException();
     }
 
-    public Player Update(string id, Player updateRequest)
+    public List<Player> GetAll()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public void Update(Player entity)
     {
         throw new System.NotImplementedException();
     }

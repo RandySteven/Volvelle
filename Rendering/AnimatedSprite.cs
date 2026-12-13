@@ -17,8 +17,19 @@ public class AnimatedSprite : Sprite
         get => _animation;
         set
         {
+            if (ReferenceEquals(_animation, value))
+            {
+                return;
+            }
+
             _animation = value;
-            Region = _animation.Frames[0];
+            if (_currentFrame >= _animation.Frames.Count)
+            {
+                _currentFrame = 0;
+                _elapsed = TimeSpan.Zero;
+            }
+
+            Region = _animation.Frames[_currentFrame];
         }
     }
 

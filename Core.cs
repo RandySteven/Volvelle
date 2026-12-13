@@ -26,6 +26,8 @@ public class Core : Game
     // The next scene to switch to, if there is one.
     private static Scene s_nextScene;
 
+    public static string PlayerCurrentLocation { get; set; }
+
     /// <summary>
     /// Gets the graphics device manager to control the presentation of graphics.
     /// </summary>

@@ -1,3 +1,3 @@
-public interface PlayerRepository : MongoRepository<Player> {
+public interface PlayerRepository : Repository<Player> {
     
 }

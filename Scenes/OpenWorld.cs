@@ -2,14 +2,17 @@ using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using Gum.Wireframe;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGameLibrary;
 using MonoGameLibrary.Scenes;
+using Volvelle;
 using Volvelle.Scenes;
 
 public class OpenWorld : Scene
 {
     private readonly string _title;
+    private PlayerHandler _player;
 
     public OpenWorld(string playerName = null)
     {
@@ -20,6 +23,11 @@ public class OpenWorld : Scene
     {
         Core.ExitOnEscape = false;
         base.Initialize();
+
+        var viewport = Core.GraphicsDevice.Viewport;
+        _player = new PlayerHandler(
+            Core.Input,
+            new Vector2(viewport.Width * 0.5f, viewport.Height * 0.5f));
 
         var title = new TextRuntime
         {
@@ -65,12 +73,16 @@ public class OpenWorld : Scene
             Core.ChangeScene(new MainMenu());
         }
 
+        _player.Update(gameTime);
         base.Update(gameTime);
     }
 
     public override void Draw(GameTime gameTime)
     {
         Core.GraphicsDevice.Clear(new Color(46, 74, 92));
+        Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _player.Draw(Core.SpriteBatch);
+        Core.SpriteBatch.End();
         base.Draw(gameTime);
     }
 }
