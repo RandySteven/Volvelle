@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using MonoGameLibrary.Scenes;
+using Gum;
 using MonoGameLibrary.Audio;
 using MonoGameLibrary.Input;
 using MonoGameLibrary.Scenes;
@@ -61,6 +61,11 @@ public class Core : Game
     public static AudioController Audio { get; private set; }
 
     /// <summary>
+    /// Gets the Gum UI service used by scenes.
+    /// </summary>
+    public static GumService GumUI => GumService.Default;
+
+    /// <summary>
     /// Creates a new Core instance.
     /// </summary>
     /// <param name="title">The title to display in the title bar of the game window.</param>
@@ -82,15 +87,18 @@ public class Core : Game
         Graphics = new GraphicsDeviceManager(this);
 
         // Set the graphics defaults
+        Graphics.GraphicsProfile = GraphicsProfile.HiDef;
         Graphics.PreferredBackBufferWidth = width;
         Graphics.PreferredBackBufferHeight = height;
         Graphics.IsFullScreen = fullScreen;
+        Graphics.SynchronizeWithVerticalRetrace = true;
 
         // Apply the graphic presentation changes.
         Graphics.ApplyChanges();
 
         // Set the window title
         Window.Title = title;
+        Window.AllowUserResizing = true;
 
         // Set the core's content manager to a reference of the base Game's
         // content manager.
@@ -122,6 +130,19 @@ public class Core : Game
 
         // Create a new audio controller.
         Audio = new AudioController();
+
+        InitializeGum();
+    }
+
+    private static void InitializeGum()
+    {
+        GumUI.Initialize(Instance);
+        GumUI.UseShapes();
+        GumUI.UseKernSmith();
+        GumUI.UseKeyboardDefaults();
+        GumUI.UseGamepadDefaults();
+        GumUI.EnableExpandToWindow();
+        GumUI.ContentLoader.XnaContentManager = Content;
     }
 
     protected override void UnloadContent()
@@ -158,6 +179,8 @@ public class Core : Game
             s_activeScene.Update(gameTime);
         }
 
+        GumUI.Update(gameTime);
+
         base.Update(gameTime);
     }
 
@@ -168,6 +191,8 @@ public class Core : Game
         {
             s_activeScene.Draw(gameTime);
         }
+
+        GumUI.Draw();
 
         base.Draw(gameTime);
     }
@@ -189,6 +214,8 @@ public class Core : Game
         {
             s_activeScene.Dispose();
         }
+
+        GumUI.Root.Children.Clear();
 
         // Force the garbage collector to collect to ensure memory is cleared.
         GC.Collect();

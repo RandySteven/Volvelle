@@ -1,0 +1,33 @@
+{
+  "dotnet.defaultSolution": "Volvelle.slnx",
+  "omnisharp.defaultLaunchSolution": "Volvelle.slnx",
+  "omnisharp.enableRoslynAnalyzers": true,
+  "omnisharp.enableEditorConfigSupport": true,
+  "csharp.semanticHighlighting.enabled": true,
+  "csharp.format.enable": true,
+  "files.associations": {
+    "*.mgcb": "plaintext"
+  },
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.DS_Store": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "Content/bin": true,
+    "Content/obj": true
+  },
+  "files.watcherExclude": {
+    "**/bin/**": true,
+    "**/obj/**": true,
+    "Content/bin/**": true,
+    "Content/obj/**": true
+  },
+  "[csharp]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.formatOnSave": true
+  }
+}

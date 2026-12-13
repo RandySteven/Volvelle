@@ -1,8 +1,8 @@
-public class Weapon
+using System.Collections.Generic;
+
+public class Weapon : Item
 {
-    private string _id;
-    private string _name;
-    private int _buyPrice;
-    private int _sellPrice;
-    
+    public int Atk;
+    public int Mgc;
+    public Dictionary<string, object> Attributes;
 }

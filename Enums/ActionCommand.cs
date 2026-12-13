@@ -2,5 +2,6 @@ public enum ActionCommand
 {
     ATTACK,
     DEFEND,
-    USE_ITEM
+    USE_ITEM,
+    SKILL
 }

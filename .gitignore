@@ -1,5 +1,10 @@
-.config/
-.vscode/
+# Local machine files
+.DS_Store
+*.user
+*.suo
+*.userprefs
+.vs/
+.idea/
 
 # Build output
 bin/
@@ -14,8 +19,12 @@ x86/
 Content/bin/
 Content/obj/
 
-# User-specific IDE files
-*.user
-*.suo
-*.userprefs
-.DS_Store
+# Keep project tooling and workspace launch/build config
+!.config/
+!.config/dotnet-tools.json
+!.vscode/
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!Volvelle.slnx
