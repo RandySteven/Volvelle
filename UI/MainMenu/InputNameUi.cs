@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Gum.DataTypes;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using Gum.Wireframe;
@@ -10,9 +11,9 @@ public sealed class InputNameUi
 {
     private const int MaxNameLength = 8;
     private const int Columns = 10;
-    private const float CellWidth = 40f;
-    private const float CellHeight = 36f;
-    private const float CellGap = 6f;
+    private const float CellWidth = 36f;
+    private const float CellHeight = 34f;
+    private const float CellGap = 10f;
     private const float CellPitch = CellWidth + CellGap;
 
     private static readonly string[] LetterRows =
@@ -215,6 +216,12 @@ public sealed class InputNameUi
             Text = text
         };
         button.Anchor(Anchor.Center);
+        // The default button height grows with its text, which made these tiles
+        // taller than the row pitch and stack on top of each other.
+        button.WidthUnits = DimensionUnitType.Absolute;
+        button.HeightUnits = DimensionUnitType.Absolute;
+        button.Visual.WidthUnits = DimensionUnitType.Absolute;
+        button.Visual.HeightUnits = DimensionUnitType.Absolute;
         button.Width = width;
         button.Height = CellHeight;
         button.X = x;

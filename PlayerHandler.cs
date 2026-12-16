@@ -64,18 +64,6 @@ public class PlayerHandler
             _run[i].Delay = TimeSpan.FromMilliseconds(70);
         }
 
-        // The south row repeats one standing pose and includes a back-facing cell.
-        // These two stride poses are the walk.
-        _run[0] = new Animation(
-            new List<TextureRegion>
-            {
-                atlas.GetRegion("run_south_1"),
-                atlas.GetRegion("run_south_0"),
-                atlas.GetRegion("run_south_7"),
-                atlas.GetRegion("run_south_0")
-            },
-            TimeSpan.FromMilliseconds(110));
-
         _sprite = new AnimatedSprite(_idle[0])
         {
             Scale = new Vector2(0.75f, 0.75f)
@@ -94,14 +82,23 @@ public class PlayerHandler
             Position += move * Speed * dt;
 
             Animation run = _run[_facing];
-            float frameSeconds = (float)run.Delay.TotalSeconds;
-            _runTime += dt;
-            while (_runTime >= frameSeconds)
+            int frameCount = run.Frames.Count;
+            if (frameCount == 0)
             {
-                _runTime -= frameSeconds;
-                _runFrame = (_runFrame + 1) % run.Frames.Count;
+                return;
             }
 
+            float frameSeconds = (float)run.Delay.TotalSeconds;
+            _runTime += dt;
+            while (frameSeconds > 0f && _runTime >= frameSeconds)
+            {
+                _runTime -= frameSeconds;
+                _runFrame++;
+            }
+
+            // The south walk is shorter than the other directions. A frame
+            // index from the previous direction is not valid on this one.
+            _runFrame %= frameCount;
             _sprite.Region = run.Frames[_runFrame];
             return;
         }
