@@ -1,9 +1,18 @@
 public class Action
 {
-    public IAttack Attack { get; } = new Attack();
-    public IDefend Defend { get; } = new Defend();
-    public IUseItem UseItem { get; } = new UseItem();
-    public ISkill Skill { get; } = new Skill();
+    private readonly Character _executor;
+    private readonly Character _target;
+
+    public IAttack Attack => new Attack(_executor, _target);
+    public IDefend Defend => new Defend(_target);
+    public IUseItem UseItem => new UseItem(_executor, _target);
+    public ISkill Skill => new Skill(_executor, _target);
+
+    public Action(Character executor, Character target)
+    {
+        _executor = executor;
+        _target = target;
+    }
 
     public Action Execute(ActionCommand command)
     {

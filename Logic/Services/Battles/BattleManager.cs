@@ -1,8 +1,17 @@
+using System;
+using System.Collections.Generic;
+using Volvelle.Logic.Services.Battles;
+
 public class BattleManager
 {
-    //party list repository
+    private readonly List<Dictionary<ActionCommand, Actor>> _allyCommandList;
+    private readonly List<Dictionary<ActionCommand, Actor>> _enemyCommandList;
 
-    //enemy list generator based on dungeon
+    public BattleManager(List<Dictionary<ActionCommand, Actor>> allyCommandList, List<Dictionary<ActionCommand, Actor>> enemyCommandList)
+    {
+        _allyCommandList = allyCommandList;
+        _enemyCommandList = enemyCommandList;
+    }
 
     // Triggered when battle event start
     // initiated battle scene
@@ -32,7 +41,20 @@ public class BattleManager
     // Update HP and status of each ally and enemy
     public void BattleLoop()
     {
-        throw new System.NotImplementedException();
+        //TODO: implement battle loop
+        //1. Current ally index
+        //2. Choose action based on player choose
+        //3a. Decide the target based on player choose if player choose to attack
+        //3b. If player choose to defend, then skip to next ally
+        //3c. If player choose to use item, if item is can consumeable to consume by ally then target option is ally itself
+        //3d. If player choose to use item, if item is not can consumeable to consume by ally then target option is enemy itself
+        //4. Execute action
+        //5. Update HP and status of each ally and enemy
+        //6. Check if all ally or enemy is dead
+        //7. If all ally or enemy is dead, then end battle
+        //8. If not, then continue to next ally
+        //9. If all ally is dead, then end battle
+        //10. If all enemy is dead, then end battle
     }
 
     // Triggered when battle ended responsibility to exit battle scene
