@@ -1,20 +1,14 @@
-using Gum.DataTypes;
 using Gum.Forms.Controls;
-using Gum.Forms.DefaultVisuals.V3;
+using Gum.Forms.Input;
 using Gum.GueDeriving;
 using Gum.Wireframe;
 using Microsoft.Xna.Framework;
 using MonoGameLibrary;
-using RenderingLibrary.Graphics;
-using Gum.Forms.Input;
 
 namespace Volvelle.UI.MainMenu;
 
 public sealed class MainMenuUi
 {
-    private static readonly Color Background = new(168, 132, 112);
-    private static readonly Color CircleFill = new(232, 198, 204);
-    private static readonly Color MenuHighlight = new(255, 236, 230, 90);
 
     private Panel _root;
     private Panel _menuPanel;
@@ -27,7 +21,7 @@ public sealed class MainMenuUi
     public event System.Action LoadGameRequested;
     public event System.Action ExitRequested;
 
-    public static Color ClearColor => Background;
+    public static Color ClearColor => UiTheme.Desk;
 
     public void Show()
     {
@@ -75,12 +69,10 @@ public sealed class MainMenuUi
         circle.Anchor(Anchor.Center);
         circle.Width = 420;
         circle.Height = 420;
-        circle.IsFilled = true;
-        circle.FillColor = CircleFill;
-        circle.StrokeWidth = 0;
+        UiTheme.StyleManuscript(circle);
         _menuPanel.AddChild(circle);
 
-        var title = CreateLabel("Volvelle", 48);
+        var title = CreateLabel("Volvelle", 44, UiTheme.Rubric);
         title.Anchor(Anchor.Center);
         title.Y = -78;
         _menuPanel.AddChild(title);
@@ -105,7 +97,7 @@ public sealed class MainMenuUi
         exitButton.Click += (_, _) => ExitRequested?.Invoke();
         _menuPanel.AddChild(exitButton);
 
-        _statusText = CreateLabel(string.Empty, 16);
+        _statusText = CreateLabel(string.Empty, 16, UiTheme.FadedInk);
         _statusText.Anchor(Anchor.Bottom);
         _statusText.Y = -36;
         _statusText.Visible = false;
@@ -120,12 +112,12 @@ public sealed class MainMenuUi
         _settingsPanel.Dock(Dock.Fill);
         _root.AddChild(_settingsPanel);
 
-        var title = CreateLabel("Setting", 40);
+        var title = CreateLabel("Setting", 36, UiTheme.Rubric);
         title.Anchor(Anchor.Center);
         title.Y = -70;
         _settingsPanel.AddChild(title);
 
-        var info = CreateLabel("Audio and display options will go here.", 18);
+        var info = CreateLabel("Audio and display options will go here.", 18, UiTheme.Ink);
         info.Anchor(Anchor.Center);
         info.Y = -16;
         _settingsPanel.AddChild(info);
@@ -150,24 +142,9 @@ public sealed class MainMenuUi
         _settingsBackButton.IsFocused = true;
     }
 
-    private static TextRuntime CreateLabel(string text, int fontSize)
+    private static TextRuntime CreateLabel(string text, int fontSize, Color color)
     {
-        var label = new TextRuntime
-        {
-            Text = text,
-            Font = "Arial",
-            FontSize = fontSize,
-            Red = 255,
-            Green = 255,
-            Blue = 255,
-            Width = 0,
-            WidthUnits = DimensionUnitType.RelativeToChildren,
-            Height = 0,
-            HeightUnits = DimensionUnitType.RelativeToChildren,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        return label;
+        return UiTheme.Label(text, fontSize, color);
     }
 
     private static Button CreateMenuButton(string text, float y)
@@ -181,15 +158,7 @@ public sealed class MainMenuUi
         button.Height = 32;
         button.Y = y;
 
-        var visual = (ButtonVisual)button.Visual;
-        visual.BackgroundColor = Color.Transparent;
-        visual.ForegroundColor = Color.White;
-        visual.FocusedIndicatorColor = MenuHighlight;
-        visual.TextInstance.Font = "Arial";
-        visual.TextInstance.FontSize = 20;
-        visual.TextInstance.HorizontalAlignment = HorizontalAlignment.Center;
-        visual.TextInstance.VerticalAlignment = VerticalAlignment.Center;
-        button.UpdateState();
+        UiTheme.StyleButton(button, Color.Transparent, UiTheme.Ink, 20);
 
         return button;
     }

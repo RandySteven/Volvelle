@@ -28,3 +28,6 @@
 /processorParam:TextureFormat=Color
 /build:images/mock_mc.png
 
+#begin fonts/MedivalSharp.spriteFont
+/copy:fonts/MedivalSharp.spriteFont
+

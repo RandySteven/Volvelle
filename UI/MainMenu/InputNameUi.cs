@@ -1,11 +1,8 @@
 using System.Collections.Generic;
-using Gum.DataTypes;
 using Gum.Forms.Controls;
-using Gum.Forms.DefaultVisuals.V3;
 using Gum.GueDeriving;
 using Gum.Wireframe;
 using Microsoft.Xna.Framework;
-using RenderingLibrary.Graphics;
 
 namespace Volvelle.UI.MainMenu;
 
@@ -17,10 +14,6 @@ public sealed class InputNameUi
     private const float CellHeight = 36f;
     private const float CellGap = 6f;
     private const float CellPitch = CellWidth + CellGap;
-
-    private static readonly Color CircleFill = new(232, 198, 204);
-    private static readonly Color CellFill = new(255, 236, 230, 50);
-    private static readonly Color CellHighlight = new(255, 236, 230, 160);
 
     private static readonly string[] LetterRows =
     {
@@ -72,22 +65,20 @@ public sealed class InputNameUi
         circle.Width = 640;
         circle.Height = 640;
         circle.Y = 16;
-        circle.IsFilled = true;
-        circle.FillColor = CircleFill;
-        circle.StrokeWidth = 0;
+        UiTheme.StyleManuscript(circle);
         _root.AddChild(circle);
 
-        var title = CreateLabel("Your Name", 36);
+        var title = CreateLabel("Your Name", 34, UiTheme.Rubric);
         title.Anchor(Anchor.Center);
         title.Y = -188;
         _root.AddChild(title);
 
-        _nameText = CreateLabel(string.Empty, 28);
+        _nameText = CreateLabel(string.Empty, 26, UiTheme.Ink);
         _nameText.Anchor(Anchor.Center);
         _nameText.Y = -136;
         _root.AddChild(_nameText);
 
-        var hint = CreateLabel("Arrows move    Enter select    Esc cancel", 16);
+        var hint = CreateLabel("Arrows move    Enter select    Esc cancel", 16, UiTheme.FadedInk);
         hint.Anchor(Anchor.Center);
         hint.Y = 256;
         _root.AddChild(hint);
@@ -229,15 +220,11 @@ public sealed class InputNameUi
         button.X = x;
         button.Y = y;
 
-        var visual = (ButtonVisual)button.Visual;
-        visual.BackgroundColor = CellFill;
-        visual.ForegroundColor = Color.White;
-        visual.FocusedIndicatorColor = CellHighlight;
-        visual.TextInstance.Font = "Arial";
-        visual.TextInstance.FontSize = width > CellWidth ? 16 : 18;
-        visual.TextInstance.HorizontalAlignment = HorizontalAlignment.Center;
-        visual.TextInstance.VerticalAlignment = VerticalAlignment.Center;
-        button.UpdateState();
+        UiTheme.StyleButton(
+            button,
+            UiTheme.ParchmentShade,
+            UiTheme.Ink,
+            width > CellWidth ? 16 : 18);
         _root.AddChild(button);
 
         return new NameCell
@@ -344,23 +331,9 @@ public sealed class InputNameUi
         return left + column * CellPitch + CellWidth / 2f;
     }
 
-    private static TextRuntime CreateLabel(string text, int fontSize)
+    private static TextRuntime CreateLabel(string text, int fontSize, Color color)
     {
-        return new TextRuntime
-        {
-            Text = text,
-            Font = "Arial",
-            FontSize = fontSize,
-            Red = 255,
-            Green = 255,
-            Blue = 255,
-            Width = 0,
-            WidthUnits = DimensionUnitType.RelativeToChildren,
-            Height = 0,
-            HeightUnits = DimensionUnitType.RelativeToChildren,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        return UiTheme.Label(text, fontSize, color);
     }
 
     private enum CellAction

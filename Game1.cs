@@ -1,5 +1,6 @@
 ﻿using MonoGameLibrary;
 using Volvelle.Scenes;
+using Volvelle.UI;
 
 namespace Volvelle;
 
@@ -12,6 +13,7 @@ public class Game1 : Core
     protected override void Initialize()
     {
         base.Initialize();
+        UiTheme.RegisterFont();
         ChangeScene(new MainMenu());
     }
 }
