@@ -12,11 +12,26 @@ public sealed class PartyMenuInfoUi
         _party = party;
     }
 
+    public void SetParty(List<Character> party)
+    {
+        _party = party ?? new List<Character>();
+    }
+
     public void Show()
     {
         //TODO: implement show party menu info
+        if (_party == null)
+        {
+            return;
+        }
+
         foreach (var character in _party)
         {
+            if (character == null)
+            {
+                continue;
+            }
+
             var partyInfoCard = new PartyInfoCard(character.Name,
                 0,
                 0,

@@ -1,3 +1,5 @@
+using System;
+
 public class Character
 {
     public class PhysicalStat
@@ -31,9 +33,9 @@ public class Character
     private PhysicalStat _physicalStat;
     private AttributeStat _attributeStat;
 
-// Properties
+    // Properties
     public string ID { get => _id; set => _id = value; }
-    public string Name { get => _name ; set => _name = value; }
+    public string Name { get => _name; set => _name = value; }
     public int Level { get; set; }
     public string Class { get; set; }
 

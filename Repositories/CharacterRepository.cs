@@ -1,3 +1,5 @@
-public interface CharacterRepository : MongoRepository<Character> {
+namespace Volvelle.Repositories;
 
+public interface CharacterRepository : Repository<Character>
+{
 }
